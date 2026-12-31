@@ -1,0 +1,32 @@
+#include <windows.h>
+
+1 ICON "app.ico"
+1 24 "app.manifest"
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,5,1,0
+ PRODUCTVERSION 1,5,1,0
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS 0x40004L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404b0"
+        BEGIN
+            VALUE "CompanyName", "PptResume"
+            VALUE "FileDescription", "演示续播助手"
+            VALUE "FileVersion", "1.5.1.0"
+            VALUE "InternalName", "PptResume"
+            VALUE "OriginalFilename", "PptResume.exe"
+            VALUE "ProductName", "演示续播助手"
+            VALUE "ProductVersion", "1.5.1.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x804, 1200
+    END
+END
