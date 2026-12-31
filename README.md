@@ -1,4 +1,5 @@
-[README.md](https://github.com/user-attachments/files/37053314/README.md)<p align="center">
+[README.md](https://github.com/user-attachments/files/37053830/README.md)
+<p align="center">
   <img src="docs/assets/banner.png" alt="演示续播助手 PptResume v1.5.1" width="100%">
 </p>
 
@@ -48,10 +49,11 @@ PptResume 是一款常驻 Windows 系统托盘的轻量工具：关闭演示文�
 - [常见问题](#常见问题)
 - [参与贡献](#参与贡献)
 - [作者](#作者)
+- [许可证](#许可证)
 
 ## 下载与运行环境
 
-前往 [GitHub Releases](../../releases/latest) 下载最新的 **`PptResume.exe`**，双击即可运行。
+前往 [GitHub Releases](../../releases/latest) 下载当前版本的附件 **`PptResume1.5.1.exe`**，双击即可运行。
 
 | 项目 | 要求 |
 | --- | --- |
@@ -106,7 +108,7 @@ PptResume 是一款常驻 Windows 系统托盘的轻量工具：关闭演示文�
 
 ## 快速开始
 
-1. 从 [Releases](../../releases/latest) 下载 `PptResume.exe`，或自行构建后运行 `dist\PptResume.exe`（无需安装、无需管理员权限，单文件绿色版）。
+1. 从 [Releases](../../releases/latest) 下载 `PptResume1.5.1.exe`，或自行构建后运行源码目录上一级 `dist\PptResume.exe`（无需安装、无需管理员权限，单文件绿色版）。
 2. 程序进入后台，任务栏通知区域（托盘）出现一个蓝底白色"幻灯片播放"图标。Windows 10 默认可能收在 `^` 溢出区里，可把它拖到任务栏上。
 3. 正常使用 WPS 演示 / PowerPoint：翻页时实时记录，关闭文稿时最终保存。
 4. 下次打开**同一份**文稿，屏幕上会弹出提示卡片（**不会抢走当前窗口的焦点**）：
@@ -238,7 +240,7 @@ scan canceled after timeout - pausing automation for 3 s
 
 实测定位到两类原因：
 
-1. **WPS 自己的模态框把自动化接口堵死了。** 例如打开含未安装嵌入字体的课件（156 MB、73 页的《中华人民共和国成立和向社会主义的过渡.pptx》）时，WPS 加载完后会弹出自带的「WPS 演示 — 以下只读嵌入字体未加载：华康古樾木兰W3 / Helvetica LT Pro / 确定」对话框。此时文稿其实已经打开、窗口标题已是 `"中华人民共和国成立和向社会主义的过渡.pptx - WPS 演示"`，但 ROT 里的文稿对象所有属性调用都会被阻塞或直接失败（`probe rot` 对该 moniker 的 `.Name` 为 FAIL）。旧版只能等扫描超时→取消→冷却→再扫描，循环往复，**对话框不关就永远不弹提醒**；扫描在途时连门控也不再采样。
+1. **WPS 自己的模态框把自动化接口堵死了。** 例如打开含未安装嵌入字体的课件（156 MB、73 页的《示例课件.pptx》）时，WPS 加载完后会弹出自带的「WPS 演示 — 以下只读嵌入字体未加载：华康古樾木兰W3 / Helvetica LT Pro / 确定」对话框。此时文稿其实已经打开、窗口标题已是 `"示例课件.pptx - WPS 演示"`，但 ROT 里的文稿对象所有属性调用都会被阻塞或直接失败（`probe rot` 对该 moniker 的 `.Name` 为 FAIL）。旧版只能等扫描超时→取消→冷却→再扫描，循环往复，**对话框不关就永远不弹提醒**；扫描在途时连门控也不再采样。
 2. **提醒被忽略/关掉后，记录被悄悄改成了第 1 页。** 旧版把"倒计时走完"当作"从头开始"：把记录重置为 1 并尝试跳回第 1 页。若 WPS 正忙（跳转失败）或用户没看见卡片，记录就永远是 1，于是**下次打开也不再提醒**；提示显示期间直接关掉文稿同样可能把记录写成 1。
 
 ### v1.4 的做法
@@ -260,31 +262,31 @@ scan canceled after timeout - pausing automation for 3 s
 ```
 COM scan pending for 1734 ms - cancel sent
 scan canceled after timeout - pausing automation for 3 s
-title hint: K:\历史\中华人民共和国成立和向社会主义的过渡.pptx (automation not ready yet)
-opened: K:\历史\中华人民共和国成立和向社会主义的过渡.pptx (page 1/73)
-resume candidate: K:\历史\中华人民共和国成立和向社会主义的过渡.pptx saved=41 target=41
-prompt: K:\历史\中华人民共和国成立和向社会主义的过渡.pptx -> page 41 / 73 (timeout 20s, compact layout, no-activate)
-jump not ready (not found) - retry 2 in 900 ms: K:\...\过渡.pptx -> page 41
-jump not ready (not found) - retry 6 in 2500 ms: K:\...\过渡.pptx -> page 41
-jump ok: K:\历史\中华人民共和国成立和向社会主义的过渡.pptx -> page 41
-closed: K:\历史\中华人民共和国成立和向社会主义的过渡.pptx (last page 41/73)
+title hint: 课件目录\示例课件.pptx (automation not ready yet)
+opened: 课件目录\示例课件.pptx (page 1/73)
+resume candidate: 课件目录\示例课件.pptx saved=41 target=41
+prompt: 课件目录\示例课件.pptx -> page 41 / 73 (timeout 20s, compact layout, no-activate)
+jump not ready (not found) - retry 2 in 900 ms: 课件目录\示例课件.pptx -> page 41
+jump not ready (not found) - retry 6 in 2500 ms: 课件目录\示例课件.pptx -> page 41
+jump ok: 课件目录\示例课件.pptx -> page 41
+closed: 课件目录\示例课件.pptx (last page 41/73)
 ```
 
 未作答时：
 
 ```
-prompt dismissed without choice (record kept at page 41): K:\历史\中华人民共和国成立和向社会主义的过渡.pptx
-closed: K:\历史\中华人民共和国成立和向社会主义的过渡.pptx (saved page 41 kept; deck never left slide 1)
+prompt dismissed without choice (record kept at page 41): 课件目录\示例课件.pptx
+closed: 课件目录\示例课件.pptx (saved page 41 kept; deck never left slide 1)
 ```
 
 ## v1.5 补充：ROT 里没有路径 moniker 的文稿
 
-实测（WPS 12.1.0.29690，真机）发现另一类"没有弹窗提醒"更彻底：打开《K://历史//中华人民共和国成立和向社会主义的过渡.pptx》（156 MB、73 页，带未安装的嵌入字体）时，
+实测（WPS 12.1.0.29690，真机）发现另一类"没有弹窗提醒"更彻底：打开《示例课件.pptx》（156 MB、73 页，带未安装的嵌入字体）时，
 
 - 字体对话框弹出期间及关闭后，**ROT 里始终只有** `!{91493441-5A91-11CF-8700-00AA0060263B}`、`!{44720441-94BF-4940-926D-4F38FECF2A48}` 两个类对象，**没有**该文稿的路径 moniker（`probe rot` 可复现）；
 - 但 `GetActiveObject(KWPP.Application)` 可用：对话框期间 `Presentations.Count = 1` 而 `Item(1).FullName` FAIL、`ActiveWindow.View.Slide.SlideIndex = 1` 可读；对话框关闭后 `Item(1).FullName`、`Slides.Count` 正常；
-- 该进程的打开文件句柄里有 `K://历史//中华人民共和国成立和向社会主义的过渡.pptx`（以及 `~$…pptx` 锁文件），还有 `wpp.exe` 命令行参数里的同一路径；
-- 同一 WPS 进程随后再打开别的文稿（如 `第04课+探索认识的奥秘.pptx`）时，新文稿会正常登记路径 moniker，只有被对话框打断的那一份始终缺失。
+- 该进程的打开文件句柄里有 `课件目录/示例课件.pptx`（以及 `~$…pptx` 锁文件），还有 `wpp.exe` 命令行参数里的同一路径；
+- 同一 WPS 进程随后再打开别的文稿（如 `示例课件C.pptx`）时，新文稿会正常登记路径 moniker，只有被对话框打断的那一份始终缺失。
 
 因此 v1.5 把"发现文稿"扩展为三路来源：
 
@@ -299,14 +301,14 @@ closed: K:\历史\中华人民共和国成立和向社会主义的过渡.pptx (s
 v1.5 实测日志（字体对话框未关 → 立即提示；点击后随对话框关闭自动重试成功）：
 
 ```
-polling paused: WPS is starting or loading a presentation [中华人民共和国成立和向社会主义的过渡.pptx - WPS 演示]
-title hint: K://历史//中华人民共和国成立和向社会主义的过渡.pptx (automation not ready yet)
-opened: K://历史//中华人民共和国成立和向社会主义的过渡.pptx (page 1/73)
-resume candidate: K://历史//中华人民共和国成立和向社会主义的过渡.pptx saved=7 target=7
-prompt: K://历史//中华人民共和国成立和向社会主义的过渡.pptx -> page 7 / 73 (timeout 20s, compact layout, no-activate)
-jump not ready (not found) - retry 2 in 900 ms: K://历史//中华人民共和国成立和向社会主义的过渡.pptx -> page 7
-jump ok: K://历史//中华人民共和国成立和向社会主义的过渡.pptx -> page 7
-closed: K://历史//中华人民共和国成立和向社会主义的过渡.pptx (last page 7/73)
+polling paused: WPS is starting or loading a presentation [示例课件.pptx - WPS 演示]
+title hint: 课件目录/示例课件.pptx (automation not ready yet)
+opened: 课件目录/示例课件.pptx (page 1/73)
+resume candidate: 课件目录/示例课件.pptx saved=7 target=7
+prompt: 课件目录/示例课件.pptx -> page 7 / 73 (timeout 20s, compact layout, no-activate)
+jump not ready (not found) - retry 2 in 900 ms: 课件目录/示例课件.pptx -> page 7
+jump ok: 课件目录/示例课件.pptx -> page 7
+closed: 课件目录/示例课件.pptx (last page 7/73)
 ```
 
 ### 关于"资源管理器图标闪烁"
@@ -350,7 +352,7 @@ closed: K://历史//中华人民共和国成立和向社会主义的过渡.pptx 
 
 | 场景 | 状态 | 说明 |
 | --- | --- | --- |
-| WPS 演示 12.1（wpp.exe） | ✅ 已实测 | 打开识别、编辑态翻页、放映态翻页、关闭记录、再次打开提示、点击"回到第 N 页"跳转、点击"从头开始"回第 1 页并重置记录、超时自动跳过、提示期间关闭取消、双文稿排队、设置窗口全部控件、托盘菜单与左键打开设置、单实例 `--settings` 唤起；v1.3 追加：大文稿慢加载期间零 COM 调用、加载完成后自动恢复、退出放映后标题无标记状态仍正常轮询；**已在用户反馈的 WPS 12.1.0.29690（32 位，`K:\WPS\WPS Office\12.1.0.29690\office6\wpp.exe`）真机实测通过**（见下方 v1.3 修复实测摘要）；v1.4 追加：带字体模态框的大文稿标题提示/跳转重试/未作答保记录、小文稿提示期间关闭、从头开始、超时保留记录、翻页后恢复跟随均通过（见 v1.4 实测摘要）；v1.5 追加：ROT 无路径 moniker 的字体对话框文稿（句柄补全 + 应用对象 `Presentations` 兜底）提示、跳转重试、超时保记录、提示期间关闭保记录、同进程第二标签页不误关均通过（见 v1.5 实测摘要） |
+| WPS 演示 12.1（wpp.exe） | ✅ 已实测 | 打开识别、编辑态翻页、放映态翻页、关闭记录、再次打开提示、点击"回到第 N 页"跳转、点击"从头开始"回第 1 页并重置记录、超时自动跳过、提示期间关闭取消、双文稿排队、设置窗口全部控件、托盘菜单与左键打开设置、单实例 `--settings` 唤起；v1.3 追加：大文稿慢加载期间零 COM 调用、加载完成后自动恢复、退出放映后标题无标记状态仍正常轮询；**已在用户反馈的 WPS 12.1.0.29690（32 位，`WPS 安装目录\office6\wpp.exe`）真机实测通过**（见下方 v1.3 修复实测摘要）；v1.4 追加：带字体模态框的大文稿标题提示/跳转重试/未作答保记录、小文稿提示期间关闭、从头开始、超时保留记录、翻页后恢复跟随均通过（见 v1.4 实测摘要）；v1.5 追加：ROT 无路径 moniker 的字体对话框文稿（句柄补全 + 应用对象 `Presentations` 兜底）提示、跳转重试、超时保记录、提示期间关闭保记录、同进程第二标签页不误关均通过（见 v1.5 实测摘要） |
 | Microsoft PowerPoint 16 | ✅ 已实测（v1.3 复测） | 打开识别、启动画面门控、翻页记录、关闭记录、重开提示、点击"回到第 6 页"→ `jump ok` / `SlideIndex => 6`；提示期间切页后超时自动跳过 → `auto-skip (page 1) status 0`、`SlideIndex => 1` |
 | 触控 / 指针输入 | ✅ 已实测（指针通道） | 测试机无物理触摸屏：通过统一的 `WM_POINTER` 通道（鼠标输入经 `EnableMouseInPointer` 转换）验证了按下反馈、点击、触控布局与紧凑布局切换、两种布局的提示跳转。真机手指操作建议现场再确认一次手感（触摸容错 18 DIP） |
 | 希沃课堂助手共存 | ✅ 已实测（同机运行 `SeewoIwbAssistant.exe`） | 见上文"希沃兼容性设计" |
@@ -358,21 +360,21 @@ closed: K://历史//中华人民共和国成立和向社会主义的过渡.pptx 
 
 **v1.5 修复实测摘要 · WPS 12.1.0.29690（32 位，真机用户版本与真实课件，2026-12-30）**：
 
-- 现场复现：本机 `wpp.exe` 打开《K://历史//中华人民共和国成立和向社会主义的过渡.pptx》弹出"以下只读嵌入字体未加载"对话框期间及关闭后，`probe rot` 均只列出两个 `!{GUID}` 类对象（无路径 moniker）；`probe active` 证实 `GetActiveObject(KWPP.Application)` 可用、对话框期间 `FullName` FAIL、关闭后 `FullName`/`Slides.Count = 73` 正常；`wpp.exe` 打开句柄含该 pptx（另有 `~$` 锁文件），整表约 10 万句柄一次枚举约 15 ms。
-- **v1.5 构建实测（记录 7/73）**：双击打开 → `polling paused [过渡.pptx - WPS 演示]` 后 **0.05 秒** 出现 `title hint` → `opened (page 1/73)` → `resume candidate saved=7 target=7` → `prompt: ... -> page 7 / 73`；截图确认**字体对话框仍在时**提示卡片已显示在其上方（"上次看到第 7 页 · 共 73 页 / 从头开始 / 回到第 7 页"）。
+- 现场复现：本机 `wpp.exe` 打开《示例课件.pptx》弹出"以下只读嵌入字体未加载"对话框期间及关闭后，`probe rot` 均只列出两个 `!{GUID}` 类对象（无路径 moniker）；`probe active` 证实 `GetActiveObject(KWPP.Application)` 可用、对话框期间 `FullName` FAIL、关闭后 `FullName`/`Slides.Count = 73` 正常；`wpp.exe` 打开句柄含该 pptx（另有 `~$` 锁文件），整表约 10 万句柄一次枚举约 15 ms。
+- **v1.5 构建实测（记录 7/73）**：双击打开 → `polling paused [示例课件.pptx - WPS 演示]` 后 **0.05 秒** 出现 `title hint` → `opened (page 1/73)` → `resume candidate saved=7 target=7` → `prompt: ... -> page 7 / 73`；截图确认**字体对话框仍在时**提示卡片已显示在其上方（"上次看到第 7 页 · 共 73 页 / 从头开始 / 回到第 7 页"）。
 - **对话框未关时点「回到第 7 页」**：`jump not ready (not found) - retry 2 in 900 ms → 3（1300 ms）→ 4（1700 ms）`；点击字体框「确定」后立即 `jump ok -> page 7`，`probe active` 显示 `SLIDE.SlideIndex => 7`，截图确认第 7 页；随后 `closed: ... (last page 7/73)`。
 - **对话框未关、倒计时走完**：`prompt dismissed without choice (record kept at page 7)`；关掉对话框后真实扫描经应用对象 `Presentations` 读到该文稿（`record kept` 生效，未被写成 1），关闭时 `closed: ... (saved page 7 kept; deck never left slide 1)`，记录仍 7/73。
-- **提示显示期间关闭文稿**（《近代史作业答案.pptx》，记录 7/30）：`prompt cancelled (document closed)` + `closed: ... (closed before the reminder was answered - record left unchanged)`，记录仍 7/30；立即重开仍提示第 7 页。
-- **同进程第二标签页**：先开《近代史作业答案.pptx》再开《过渡.pptx》（弹出字体对话框），对话框期间未把《近代史》误判为已关闭；关闭 WPS 时两份文稿分别 `closed ... (saved page 7 kept; deck never left slide 1)` 与 `prompt cancelled ... (closed before the reminder was answered - record left unchanged)`，记录均未改变。
-- **回归**：普通文稿《第04课+探索认识的奥秘.pptx》（ROT 有路径 moniker、`GetActiveObject` 返回 `MK_E_UNAVAILABLE`）打开 1.3 秒内提示第 20 页、点击后 `jump ok -> page 20`、关闭 `closed (last page 20/48)`；应用对象为空时自动跳过、不影响 ROT 路径。
+- **提示显示期间关闭文稿**（《示例课件B.pptx》，记录 7/30）：`prompt cancelled (document closed)` + `closed: ... (closed before the reminder was answered - record left unchanged)`，记录仍 7/30；立即重开仍提示第 7 页。
+- **同进程第二标签页**：先开《示例课件B.pptx》再开《示例课件.pptx》（弹出字体对话框），对话框期间未把《示例课件B》误判为已关闭；关闭 WPS 时两份文稿分别 `closed ... (saved page 7 kept; deck never left slide 1)` 与 `prompt cancelled ... (closed before the reminder was answered - record left unchanged)`，记录均未改变。
+- **回归**：普通文稿《示例课件C.pptx》（ROT 有路径 moniker、`GetActiveObject` 返回 `MK_E_UNAVAILABLE`）打开 1.3 秒内提示第 20 页、点击后 `jump ok -> page 20`、关闭 `closed (last page 20/48)`；应用对象为空时自动跳过、不影响 ROT 路径。
 - 实测期间为保护用户数据，`%APPDATA%\PptResume\`（`resume.json`、`settings.json`、日志）测前已整份备份、测后原样还原（当前记录 23/38、20/48、7/30、7/73；`touchMode=0, timeoutSeconds=20, sound=true`）。
 
 **v1.4 修复实测摘要 · WPS 12.1.0.29690（32 位，真机用户版本与真实课件）**：
 
-- **带字库模态框的 156 MB 课件《K:\历史\中华人民共和国成立和向社会主义的过渡.pptx》（73 页，记录 41）**：双击打开 → WPS 加载约 7 秒后显示窗口标题并弹出「以下只读嵌入字体未加载：华康古樾木兰W3 / Helvetica LT Pro」对话框（ROT 对文稿 moniker 的 `.Name` 持续 FAIL）→ 日志 0.3 秒内 `title hint` → `opened (page 1/73)` → `resume candidate saved=41 target=41` → `prompt: ... -> page 41 / 73`；截图确认提示卡片（"继续上次的进度？/ 中华人民共和国成立和向社会主义的过渡.pptx / 上次看到第 41 页 · 共 73 页 / 20 秒后自动跳过 / 从头开始 / 回到第 41 页"）正常显示在课件之上，**不再等待对话框关闭，也不再出现 0.75 秒一次的往复振荡**。
+- **带字库模态框的 156 MB 课件《示例课件.pptx》（73 页，记录 41）**：双击打开 → WPS 加载约 7 秒后显示窗口标题并弹出「以下只读嵌入字体未加载：华康古樾木兰W3 / Helvetica LT Pro」对话框（ROT 对文稿 moniker 的 `.Name` 持续 FAIL）→ 日志 0.3 秒内 `title hint` → `opened (page 1/73)` → `resume candidate saved=41 target=41` → `prompt: ... -> page 41 / 73`；截图确认提示卡片（"继续上次的进度？/ 示例课件.pptx / 上次看到第 41 页 · 共 73 页 / 20 秒后自动跳过 / 从头开始 / 回到第 41 页"）正常显示在课件之上，**不再等待对话框关闭，也不再出现 0.75 秒一次的往复振荡**。
 - **对话框未关时点击「回到第 41 页」**：`jump not ready (not found) - retry 2 in 900 ms` → 3（1300 ms）→ 4（1700 ms）→ 5（2100 ms）→ 6（2500 ms）；关闭字体对话框后立即 `jump ok: ... -> page 41`，WPS 画面切到第 41 页（状态栏 `幻灯片 41/73`）；随后关闭文稿记录 `closed: ... (last page 41/73)`。
 - **对话框未关、倒计时走完（20 秒不操作）**：`prompt dismissed without choice (record kept at page 41)`；记录保持 41（未被改成 1）；随后关闭文稿日志 `closed: ... (saved page 41 kept; deck never left slide 1)`，`resume.json` 仍为 41/73。
-- **小文稿《K:\历史\近代史作业答案.pptx》（30 页，记录 7）**：
+- **小文稿《示例课件B.pptx》（30 页，记录 7）**：
   - 打开后约 0.4–2.1 秒弹出提示 `-> page 7 / 30`；**提示显示期间直接关闭文稿** → `prompt cancelled (document closed)` + `closed: ... (closed before the reminder was answered - record left unchanged)`，记录仍为 7/30；再次打开仍会提示第 7 页。
   - 点击「从头开始」→ `start over ... (record reset to page 1)`，记录变 1/30；关闭后再次打开不再提示（符合"明确从头开始"的预期）。
   - 打开后不操作等待 20 秒 → `prompt dismissed without choice (record kept at page 7)`；随后直接关闭 → `closed: ... (saved page 7 kept; deck never left slide 1)`，记录仍为 7/30。
@@ -407,26 +409,29 @@ closed: K://历史//中华人民共和国成立和向社会主义的过渡.pptx 
 
 ## 构建
 
-环境：MinGW-w64 g++（本工作区 `tools\w64devkit-sfx.exe` 便携包；`build.bat` 会自动识别已解压的 `tools\w64devkit\bin` 或 `tools\w64devkit\w64devkit\bin`，找不到时首次构建自动解压）或任意 PATH 中的 g++；目标 Windows 10 1809 及以上。
+环境要求：Windows 10 1809 及以上，以及 MinGW-w64 的 `g++` 和 `windres`。仓库不包含编译器工具链；`build.bat` 会优先使用源码目录上一级的 `tools\w64devkit` 便携包（若存在），否则使用系统 `PATH` 中已安装的 MinGW-w64。
 
 ```bat
 cd PptResume
 build.bat
 ```
 
-产物：`dist\PptResume.exe`（静态链接，无外部 DLL 依赖，含图标/清单/版本 1.5.1.0）。
+产物：源码目录**上一级**的 `dist\PptResume.exe`（静态链接，无外部 DLL 依赖，含图标/清单/版本 1.5.1.0）。例如仓库位于 `D:\code\PptResume`，运行 `build.bat` 后产物位于 `D:\code\dist\PptResume.exe`。自行构建的产物名为 `PptResume.exe`，Release 附件名为 `PptResume1.5.1.exe`，两者为同一版本程序。
 
 - 资源（图标、清单、版本信息）由 `windres` 编译；
 - 链接库：`ole32 oleaut32 uuid shell32 shlwapi user32 gdi32 advapi32 gdiplus msimg32`；
 - 编译选项：`-std=c++20 -O2 -municode -mwindows -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0A00 -DWINVER=0x0A00`，UTF-8 源码 / UTF-16 宽字符执行集；
-- 若用 MSVC 编译：`cl /std:c++20 /utf-8 /DUNICODE /D_UNICODE /EHsc /D_WIN32_WINNT=0x0A00 src\*.cpp src\res.obj /link ole32.lib oleaut32.lib uuid.lib shell32.lib shlwapi.lib user32.lib gdi32.lib advapi32.lib gdiplus.lib msimg32.lib`（MSVC 路径未在本机验证）。
+- 目前仅验证 MinGW-w64 构建；MSVC 构建尚未在本机验证。
 
 ## 目录结构
 
 ```
 PptResume/
-├─ build.bat              一键构建
+├─ build.bat              一键构建（产物输出到上一级 dist/）
+├─ LICENSE                MIT 许可证
 ├─ README.md
+├─ docs/
+│  └─ assets/             README 横幅与界面截图
 └─ src/
    ├─ main.cpp            托盘主程序：轮询调度、状态机、提示队列、托盘菜单、设置集成
    ├─ presentation_gate.h/.cpp  被动加载门控（纯 Win32，不碰 COM）：识别 WPS / PowerPoint 启动、加载、放映、就绪
@@ -443,9 +448,7 @@ PptResume/
    ├─ autostart.h/.cpp    开机自启动注册表项
    ├─ util.h/.cpp         字符串/路径/日志/格式化
    ├─ com_late.h          轻量 COM 晚绑定封装（无 ATL）
-   ├─ app.rc / app.manifest / app.ico
-dist/
-└─ PptResume.exe          构建产物
+   └─ app.rc / app.manifest / app.ico
 ```
 
 ## 已知限制
@@ -514,4 +517,4 @@ PptResume 只移动演示文稿的当前视图，不修改幻灯片文字、图�
 
 ## 许可证
 
-本项目采用 [MIT License](LICENSE)。
+本项目采用 [MIT License](LICENSE)。你可以自由使用、修改、分发和商用，但需保留版权声明与许可声明。
