@@ -511,3 +511,7 @@ PptResume 只移动演示文稿的当前视图，不修改幻灯片文字、图�
 
 - 制作者：**天际与星辰**
 - 哔哩哔哩：https://b23.tv/VGTxehf
+
+## 许可证
+
+本项目采用 [MIT License](LICENSE)。
