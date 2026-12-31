@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/37053830/README.md)
 <p align="center">
   <img src="docs/assets/banner.png" alt="演示续播助手 PptResume v1.5.1" width="100%">
 </p>
@@ -53,7 +52,7 @@ PptResume 是一款常驻 Windows 系统托盘的轻量工具：关闭演示文�
 
 ## 下载与运行环境
 
-前往 [GitHub Releases](../../releases/latest) 下载当前版本的附件 **`PptResume1.5.1.exe`**，双击即可运行。
+前往 [GitHub Releases](../../releases/latest) 下载当前版本的附件 **`PptResume.exe`**，双击即可运行。
 
 | 项目 | 要求 |
 | --- | --- |
@@ -108,7 +107,7 @@ PptResume 是一款常驻 Windows 系统托盘的轻量工具：关闭演示文�
 
 ## 快速开始
 
-1. 从 [Releases](../../releases/latest) 下载 `PptResume1.5.1.exe`，或自行构建后运行源码目录上一级 `dist\PptResume.exe`（无需安装、无需管理员权限，单文件绿色版）。
+1. 从 [Releases](../../releases/latest) 下载 `PptResume.exe`，或自行构建后运行源码目录上一级 `dist\PptResume.exe`（无需安装、无需管理员权限，单文件绿色版）。
 2. 程序进入后台，任务栏通知区域（托盘）出现一个蓝底白色"幻灯片播放"图标。Windows 10 默认可能收在 `^` 溢出区里，可把它拖到任务栏上。
 3. 正常使用 WPS 演示 / PowerPoint：翻页时实时记录，关闭文稿时最终保存。
 4. 下次打开**同一份**文稿，屏幕上会弹出提示卡片（**不会抢走当前窗口的焦点**）：
@@ -416,7 +415,7 @@ cd PptResume
 build.bat
 ```
 
-产物：源码目录**上一级**的 `dist\PptResume.exe`（静态链接，无外部 DLL 依赖，含图标/清单/版本 1.5.1.0）。例如仓库位于 `D:\code\PptResume`，运行 `build.bat` 后产物位于 `D:\code\dist\PptResume.exe`。自行构建的产物名为 `PptResume.exe`，Release 附件名为 `PptResume1.5.1.exe`，两者为同一版本程序。
+产物：源码目录**上一级**的 `dist\PptResume.exe`（静态链接，无外部 DLL 依赖，含图标/清单/版本 1.5.1.0）。例如仓库位于 `D:\code\PptResume`，运行 `build.bat` 后产物位于 `D:\code\dist\PptResume.exe`。Release 附件与自行构建的产物同名，均为 `PptResume.exe`。
 
 - 资源（图标、清单、版本信息）由 `windres` 编译；
 - 链接库：`ole32 oleaut32 uuid shell32 shlwapi user32 gdi32 advapi32 gdiplus msimg32`；
